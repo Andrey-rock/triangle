@@ -10,4 +10,8 @@ fun main() {
     println()
     println("Периметр ${tr.calcPerimeter()}")
     println("Площадь ${tr.calcArea()}")
+
+    val tr1 = Triangle("MNK", 0, 0 , 2, 2, 3, 3)
+    tr1.print()
+
 }

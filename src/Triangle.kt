@@ -1,3 +1,4 @@
+import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.math.sqrt
 
@@ -8,6 +9,12 @@ class Triangle(val firstPoint:Point, val secondPoint:Point, val thirdPoint: Poin
         Point(x2, y2, name[1].toString()),
         Point(x3, y3, name[2].toString())
     )
+
+    init {
+        require(!firstPoint.isCollinear(secondPoint, thirdPoint)) {
+            "Вешины треугольника не должны лежать на одной прямой"
+        }
+    }
 
     val ab = getLengthSide(firstPoint, secondPoint)
     val ac = getLengthSide(firstPoint, thirdPoint)
@@ -28,8 +35,12 @@ class Triangle(val firstPoint:Point, val secondPoint:Point, val thirdPoint: Poin
     }
 
     fun calcArea(): Double {
-        val p = calcPerimeter() / 2
-        return sqrt(p * (p - ab) * (p - ac) * (p - bc))
+        val dx1 = firstPoint.x - secondPoint.x
+        val dy1 = firstPoint.y - secondPoint.y
+        val dx2 = firstPoint.x - thirdPoint.x
+        val dy2 = firstPoint.x - thirdPoint.x
+
+        return abs(dx1 * dy2 - dx2 * dy1) / 2.0
     }
 
     private fun getLengthSide(a: Point, b: Point): Double {
