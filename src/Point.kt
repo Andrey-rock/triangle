@@ -1,4 +1,7 @@
-class Point(val x: Int, val y:Int, val name: String) {
+import kotlin.math.cos
+import kotlin.math.sin
+
+class Point(val x: Double, val y: Double, val name: String = "") {
 
     fun isCollinear(b: Point, c: Point): Boolean {
         val dx1 = b.x - x
@@ -9,22 +12,17 @@ class Point(val x: Int, val y:Int, val name: String) {
         return dx1 * dy2 == dx2 * dy1
     }
 
-    override fun equals(other: Any?): Boolean {
-        if (this === other) return true
-        if (javaClass != other?.javaClass) return false
+    fun rotateAround(centre: Point, degrees: Double): Point {
 
-        other as Point
+        val rad = Math.toRadians(degrees)
+        val s = sin(rad)
+        val c = cos(rad)
+        val dx = (x - centre.x)
+        val dy = (y - centre.y)
+        val xr = centre.x + dx * c - dy * s
+        val yr = centre.y + dx * s + dy * c
 
-        if (x != other.x) return false
-        if (y != other.y) return false
-
-        return true
-    }
-
-    override fun hashCode(): Int {
-        var result = x
-        result = 31 * result + y
-        return result
+        return Point(xr, yr, name)
     }
 
     override fun toString(): String {
